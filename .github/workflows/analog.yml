@@ -2,9 +2,9 @@ name: Analog controller packages
 
 on:
   push:
-    branches: [huntsman-analog]
+    branches: [master, huntsman-analog]
   pull_request:
-    branches: [huntsman-analog]
+    branches: [master, huntsman-analog]
   workflow_dispatch:
 
 permissions:
