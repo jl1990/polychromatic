@@ -1,12 +1,27 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Profile tests use an in-memory keyboard and never connect to D-Bus."""
 import json
+import sys
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
 
 from polychromatic.analog_profiles import Thresholds, resume_thresholds
+
+
+@pytest.fixture(autouse=True)
+def legacy_imports(monkeypatch):
+    # This version of OpenRazer predates the service. No live daemon is needed.
+    def encode(press, release):
+        if press - release < .08:
+            raise ValueError("Invalid pair")
+        return round(press, 2), round(release, 2)
+
+    monkeypatch.setitem(sys.modules, 'openrazer.client.constants',
+                        SimpleNamespace(HUNTSMAN_KEY_IDS=dict(A=31, S=32)))
+    monkeypatch.setitem(sys.modules, 'openrazer.client.devices.keyboard',
+                        SimpleNamespace(_encode_thresholds=encode))
 
 
 class Keyboard:
@@ -146,3 +161,33 @@ def test_reapplying_same_quantized_depth_skips_usb_write(tmp_path):
     device.writes.clear()
     t.reapply()
     assert device.writes == []
+
+
+def test_service_ignores_legacy_autostart(tmp_path):
+    device = Keyboard()
+    t = Thresholds(device, tmp_path)
+    t.apply(['A'], release=2., remember=True)
+    device.values = device.original.copy()
+    device.has = lambda feature: feature in ('key_thresholds', 'analog_service')
+    device.analog = Mock()
+    backend = SimpleNamespace(backend_id="openrazer", devman=SimpleNamespace(devices=[device]))
+    resume_thresholds([backend], tmp_path, Mock())
+    assert device.values == device.original
+    from polychromatic.analog_profiles import profile_for
+    assert profile_for(device, tmp_path) is device.analog
+
+
+def test_legacy_mode_exits_without_supervisor(tmp_path, monkeypatch):
+    from polychromatic.analog_profiles import profile_for
+    proc = Mock()
+    proc.poll.return_value = None
+    spawn = Mock(return_value=proc)
+    monkeypatch.setattr("subprocess.Popen", spawn)
+    device = Keyboard()
+    t = profile_for(device, tmp_path)
+    session = t.start(dict(mode="drive", seconds=90, controls=list("WASD"), deadzone=10))
+    assert t.status()["active"]
+    assert t.stop("stale") is False
+    proc.terminate.assert_not_called()
+    assert t.stop(session)
+    proc.terminate.assert_called_once()

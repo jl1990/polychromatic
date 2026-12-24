@@ -1,0 +1,72 @@
+name: Analog controller packages
+
+on:
+  push:
+    branches: [huntsman-analog]
+  pull_request:
+    branches: [huntsman-analog]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential debhelper fakeroot gettext intltool meson ninja-build \
+            python3-setuptools python3-pytest python3-pyqt6 python3-dbus python3-colour \
+            python3-colorama python3-setproctitle python3-requests dbus-daemon \
+            python3-gi gir1.2-gtk-3.0
+
+      - name: Run offline UI and profile tests with a simulated OpenRazer API
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          export HOME="$RUNNER_TEMP/test-home"
+          export XDG_CONFIG_HOME="$HOME/.config" XDG_CACHE_HOME="$HOME/.cache"
+          export XDG_DATA_HOME="$HOME/.local/share" XDG_STATE_HOME="$HOME/.local/state"
+          mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME"
+          export PATH="/usr/bin:$PATH"
+          scripts/build-locales.sh
+          dbus-run-session -- tests/run.sh
+          # The separate main workflow runs tests/openrazer against its full fake fleet.
+          dbus-run-session -- /usr/bin/python3 -m pytest -q tests/test_analog*.py scripts/tests
+
+      - name: Build and verify packages
+        run: |
+          export PATH="/usr/bin:$PATH"
+          scripts/build-analog-debs.sh "$RUNNER_TEMP/debs"
+          cd "$RUNNER_TEMP/debs"
+          sha256sum --check SHA256SUMS
+          dpkg-deb -x polychromatic-controller_*.deb "$RUNNER_TEMP/controller"
+          dpkg-deb -x polychromatic-common_*.deb "$RUNNER_TEMP/controller"
+          modules="$RUNNER_TEMP/controller/usr/lib/python3/dist-packages/polychromatic"
+          test -f "$modules/analog_files.py"
+          test -f "$modules/analog_tray.py"
+          test -f "$modules/analog_updates.py"
+          test -x "$RUNNER_TEMP/controller/usr/lib/polychromatic/check-analog-upstream.sh"
+          test -f "$RUNNER_TEMP/controller/usr/lib/systemd/user/polychromatic-analog-upstream.timer"
+          test -f "$modules/controller/analog.py"
+          test -f "$modules/controller/analog_calibration.py"
+          test -f "$modules/controller/analog_diagnostics.py"
+          test -f "$modules/controller/analog_feed.py"
+          test -s "$RUNNER_TEMP/controller/usr/share/locale/es/LC_MESSAGES/polychromatic.mo"
+
+      - name: Archive binary packages and checksums
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: polychromatic-analog-${{ github.sha }}
+          path: ${{ runner.temp }}/debs/
+          if-no-files-found: error
+          retention-days: 14

@@ -71,3 +71,29 @@ ninja -C build install
 
 [Meson]: https://mesonbuild.com/
 [Ninja]: https://ninja-build.org/
+
+## Huntsman V2 Analog
+
+The dialog uses the public OpenRazer device.analog API through profile_for().
+OpenRazer owns the HID reader, active session, thresholds and application rules.
+Closing the dialog unsubscribes from updates and cancels any calibration. Reopening it attaches to the running
+session and leaves unsaved local edits intact. The legacy adapter in
+analog_profiles.py is selected only when the older daemon exposes thresholds
+without the analog service. Only that adapter uses the login helper.
+
+Run the UI tests without hardware using
+`QT_QPA_PLATFORM=offscreen python3 -m pytest -q tests/test_analog*.py`.
+Build into a fresh directory using
+`scripts/build-analog-debs.sh ../packages 0.9.8+git20261223.2720328.analog3`.
+Increment the suffix on subsequent builds. Verify with
+`(cd ../packages && sha256sum --check SHA256SUMS)`.
+
+The status feed uses private D-Bus signals with a polling fallback for older
+daemons. Tray subscribers request summaries. The calibration page stages a
+suggestion in Typing for explicit approval. Imported profiles use the daemon
+validator and require confirmation. Counting fast pairs is opt-in.
+
+The optional user timer `polychromatic-analog-upstream.timer` runs the two
+packaged upstream checks on Mondays. It only compares public refs and notifies
+once per changed revision. It requires git and notify-send. Enable it with
+`systemctl --user enable --now polychromatic-analog-upstream.timer`.

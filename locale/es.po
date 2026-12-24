@@ -1,0 +1,730 @@
+# Spanish translation of the Polychromatic analog keyboard controls.
+# Distributed under the same license as Polychromatic.
+msgid ""
+msgstr ""
+"Project-Id-Version: Polychromatic 0.9.8\n"
+"PO-Revision-Date: 2026-12-24 14:00+0000\n"
+"Last-Translator: Polychromatic contributors\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Source-Language: en_GB\n"
+
+#: polychromatic/controller/devices.py:331
+msgid "Actuation and analog modes"
+msgstr "Activación y modos analógicos"
+
+#: polychromatic/analog_tray.py:17 polychromatic/controller/analog.py:245
+#: polychromatic/controller/analog_rules.py:13
+msgid "Joystick"
+msgstr "Joystick"
+
+#: polychromatic/analog_tray.py:17 polychromatic/controller/analog.py:245
+#: polychromatic/controller/analog_rules.py:13
+msgid "Driving"
+msgstr "Conducción"
+
+#: polychromatic/analog_tray.py:17 polychromatic/controller/analog.py:245
+#: polychromatic/controller/analog_rules.py:13
+msgid "Rapid Trigger"
+msgstr "Activación rápida"
+
+#: polychromatic/analog_tray.py:18 polychromatic/analog_tray.py:106
+#: polychromatic/controller/analog.py:241
+msgid "Analog modes"
+msgstr "Modos analógicos"
+
+#: polychromatic/analog_tray.py:22
+msgid "Defaults · 10 minutes"
+msgstr "Valores predeterminados · 10 minutos"
+
+#: polychromatic/analog_tray.py:26
+msgid "Stop session"
+msgstr "Detener sesión"
+
+#: polychromatic/analog_tray.py:27
+msgid "Left Ctrl + left Alt + Esc to stop"
+msgstr "Para detener, pulsa Ctrl izquierdo + Alt izquierdo + Esc"
+
+#: polychromatic/analog_tray.py:104 polychromatic/controller/analog.py:113
+msgid "Typing"
+msgstr "Escritura"
+
+#: polychromatic/analog_tray.py:106 polychromatic/controller/analog.py:124
+msgid "Calibration"
+msgstr "Calibración"
+
+#: polychromatic/analog_tray.py:107
+#, python-brace-format
+msgid "Analog modes · {0}"
+msgstr "Modos analógicos · {0}"
+
+#: polychromatic/analog_tray.py:126
+msgid "Analog session failed"
+msgstr "Error en la sesión analógica"
+
+#: polychromatic/analog_tray.py:127
+msgid "Check the OpenRazer service and reconnect the keyboard."
+msgstr "Comprueba el servicio de OpenRazer y vuelve a conectar el teclado."
+
+#: polychromatic/controller/analog.py:88
+msgid "Huntsman V2 Analog"
+msgstr "Huntsman V2 Analog"
+
+#: polychromatic/controller/analog.py:109
+msgid "Close"
+msgstr "Cerrar"
+
+#: polychromatic/controller/analog.py:118
+msgid "Applications"
+msgstr "Aplicaciones"
+
+#: polychromatic/controller/analog.py:128
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
+#: polychromatic/controller/analog.py:142 polychromatic/controller/analog.py:199
+msgid "All typing keys"
+msgstr "Todas las teclas de escritura"
+
+#: polychromatic/controller/analog.py:149
+msgid "Calibrate key"
+msgstr "Calibrar tecla"
+
+#: polychromatic/controller/analog.py:156
+msgid "Space"
+msgstr "Espacio"
+
+#: polychromatic/controller/analog.py:174
+msgid "Keep current actuation"
+msgstr "Conservar activación actual"
+
+#: polychromatic/controller/analog.py:178
+msgid "Actuation"
+msgstr "Activación"
+
+#: polychromatic/controller/analog.py:178
+msgid "Release"
+msgstr "Liberación"
+
+#: polychromatic/controller/analog.py:179
+msgid ""
+"A lower release point requires the key to travel farther back before it can "
+"fire again."
+msgstr ""
+"Cuanto menor sea el punto de liberación, más deberá subir la tecla para "
+"volver a activarse."
+
+#: polychromatic/controller/analog.py:182
+msgid "Reapply at login"
+msgstr "Reaplicar al iniciar sesión"
+
+#: polychromatic/controller/analog.py:183
+msgid "Restore original"
+msgstr "Restaurar valores originales"
+
+#: polychromatic/controller/analog.py:185
+msgid "Apply"
+msgstr "Aplicar"
+
+#: polychromatic/controller/analog.py:198
+#: polychromatic/controller/analog_calibration.py:26
+msgid "Physical key"
+msgstr "Tecla física"
+
+#: polychromatic/controller/analog.py:222
+msgid "Release will be set to the displayed value for every selected key."
+msgstr ""
+"Se aplicará el valor de liberación indicado a todas las teclas seleccionadas."
+
+#: polychromatic/controller/analog.py:232
+#, python-brace-format
+msgid "Keys restored: {0}"
+msgstr "Teclas restauradas: {0}"
+
+#: polychromatic/controller/analog.py:233
+#, python-brace-format
+msgid "Keys updated: {0}"
+msgstr "Teclas actualizadas: {0}"
+
+#: polychromatic/controller/analog.py:248
+msgid "Duration"
+msgstr "Duración"
+
+#: polychromatic/controller/analog.py:259
+msgid "Keys"
+msgstr "Teclas"
+
+#: polychromatic/controller/analog.py:260
+msgid "Dead zone"
+msgstr "Zona muerta"
+
+#: polychromatic/controller/analog.py:262
+msgid "Linear"
+msgstr "Lineal"
+
+#: polychromatic/controller/analog.py:262
+msgid "Precision"
+msgstr "Precisión"
+
+#: polychromatic/controller/analog.py:262
+msgid "Responsive"
+msgstr "Sensible"
+
+#: polychromatic/controller/analog.py:264
+msgid ""
+"Precision softens small movements. Responsive reaches higher output sooner."
+msgstr ""
+"Precisión suaviza los movimientos pequeños. Sensible aumenta la respuesta con "
+"menos recorrido."
+
+#: polychromatic/controller/analog.py:265
+msgid "Response curve"
+msgstr "Curva de respuesta"
+
+#: polychromatic/controller/analog.py:266
+msgid "First press"
+msgstr "Primera pulsación"
+
+#: polychromatic/controller/analog.py:267
+msgid "Release for other keys"
+msgstr "Liberación de las demás teclas"
+
+#: polychromatic/controller/analog.py:268
+msgid "Rapid Trigger travel"
+msgstr "Recorrido de activación rápida"
+
+#: polychromatic/controller/analog.py:274
+msgid ""
+"Closing this window keeps the session running. Stop here or press left Ctrl + "
+"left Alt + Esc."
+msgstr ""
+"La sesión seguirá activa al cerrar la ventana. Pulsa Detener o Ctrl izquierdo "
+"+ Alt izquierdo + Esc."
+
+#: polychromatic/controller/analog.py:275
+msgid ""
+"Legacy mode stops on close. Upgrade OpenRazer for diagnostics and app rules."
+msgstr ""
+"El modo antiguo se detiene al cerrar. Actualiza OpenRazer para usar el "
+"diagnóstico y las reglas por aplicación."
+
+#: polychromatic/controller/analog.py:278
+msgid "Start session"
+msgstr "Iniciar sesión"
+
+#: polychromatic/controller/analog.py:279
+#: polychromatic/controller/analog_calibration.py:47
+msgid "Stop"
+msgstr "Detener"
+
+#: polychromatic/controller/analog.py:284
+msgid "Count fast pairs locally"
+msgstr "Contar pares rápidos en este equipo"
+
+#: polychromatic/controller/analog.py:285
+msgid ""
+"Count activations less than 40 ms apart on selected keys. No text is saved."
+msgstr ""
+"Cuenta activaciones separadas por menos de 40 ms en las teclas seleccionadas. "
+"No se guarda texto."
+
+#: polychromatic/controller/analog.py:309
+msgid "Up, left, down, right. The four keys control the X and Y axes."
+msgstr ""
+"Arriba, izquierda, abajo y derecha. Las cuatro teclas controlan los ejes X e "
+"Y."
+
+#: polychromatic/controller/analog.py:310
+msgid "Throttle, left, brake, right. Bind RZ, X and Z in your game."
+msgstr ""
+"Acelerar, izquierda, frenar y derecha. Asigna los ejes RZ, X y Z en el juego."
+
+#: polychromatic/controller/analog.py:311
+msgid ""
+"Enter comma-separated keys. A reversal of the selected travel releases or "
+"retriggers them."
+msgstr ""
+"Separa las teclas con comas. Al invertir el movimiento y recorrer la "
+"distancia indicada, se liberan o reactivan."
+
+#: polychromatic/controller/analog.py:327
+msgid "Use distinct physical key names, separated by commas."
+msgstr "Escribe nombres de teclas físicas distintas, separados por comas."
+
+#: polychromatic/controller/analog.py:329
+msgid "Release must be lower than first press."
+msgstr "La liberación debe ser inferior al umbral de la primera pulsación."
+
+#: polychromatic/controller/analog.py:331
+msgid "Choose exactly four keys."
+msgstr "Elige exactamente cuatro teclas."
+
+#: polychromatic/controller/analog.py:383
+msgid "Suggested values only. Press Apply to update this key."
+msgstr "Valores sugeridos. Pulsa Aplicar para actualizar esta tecla."
+
+#: polychromatic/controller/analog.py:439
+msgid "Keyboard disconnected. Reconnecting…"
+msgstr "Teclado desconectado. Reconectando…"
+
+#: polychromatic/controller/analog.py:475
+msgid "Session active"
+msgstr "Sesión activa"
+
+#: polychromatic/controller/analog.py:476
+#, python-brace-format
+msgid "Session active · {0} s remaining"
+msgstr "Sesión activa · Quedan {0} s"
+
+#: polychromatic/controller/analog.py:486
+msgid "Session stopped"
+msgstr "Sesión detenida"
+
+#: polychromatic/controller/analog_calibration.py:40
+msgid ""
+"Only the selected key is measured. Its normal output is suppressed for up to "
+"45 seconds. Close this dialog or press left Ctrl + left Alt + Esc to stop."
+msgstr ""
+"Solo se mide la tecla elegida. Durante un máximo de 45 segundos, esa tecla "
+"dejará de escribir. Para detener la medición, cierra esta ventana o pulsa "
+"Ctrl izquierdo + Alt izquierdo + Esc."
+
+#: polychromatic/controller/analog_calibration.py:45
+msgid "Start measurement"
+msgstr "Iniciar medición"
+
+#: polychromatic/controller/analog_calibration.py:49
+msgid "Review in Typing"
+msgstr "Revisar en Escritura"
+
+#: polychromatic/controller/analog_calibration.py:66
+msgid "Choose a key and start the measurement."
+msgstr "Elige una tecla e inicia la medición."
+
+#: polychromatic/controller/analog_calibration.py:67
+msgid ""
+"Wait for the prompt before typing. You can review the suggestion before "
+"applying it."
+msgstr ""
+"Espera al aviso para empezar a escribir. Podrás revisar la sugerencia antes "
+"de aplicarla."
+
+#: polychromatic/controller/analog_calibration.py:86
+msgid "Preparing the keyboard…"
+msgstr "Preparando el teclado…"
+
+#: polychromatic/controller/analog_calibration.py:88
+#, python-brace-format
+msgid "Press and fully release {0} at your usual typing pressure."
+msgstr "Pulsa {0} con tu fuerza habitual y suéltala por completo."
+
+#: polychromatic/controller/analog_calibration.py:95
+#, python-brace-format
+msgid "{0} of {1} presses"
+msgstr "{0} de {1} pulsaciones"
+
+#: polychromatic/controller/analog_calibration.py:99
+#, python-brace-format
+msgid "Suggested thresholds for {0}"
+msgstr "Umbrales sugeridos para {0}"
+
+#: polychromatic/controller/analog_calibration.py:100
+#, python-brace-format
+msgid ""
+"Actuation {0:.3f} mm  ·  Release {1:.3f} mm. Review the values and press "
+"Apply to use them."
+msgstr ""
+"Activación {0:.3f} mm  ·  Liberación {1:.3f} mm. Revisa los valores y pulsa "
+"Aplicar para usarlos."
+
+#: polychromatic/controller/analog_calibration.py:103
+msgid "The readings vary too much. Try again with even, separate presses."
+msgstr ""
+"Las medidas varían demasiado. Repite la prueba con pulsaciones uniformes y "
+"separadas."
+
+#: polychromatic/controller/analog_calibration.py:105
+msgid "Pause briefly between presses."
+msgstr "Haz una pausa breve entre pulsaciones."
+
+#: polychromatic/controller/analog_diagnostics.py:90
+#: polychromatic/controller/analog_diagnostics.py:137
+msgid "Check"
+msgstr "Comprobar"
+
+#: polychromatic/controller/analog_diagnostics.py:90
+msgid "Details"
+msgstr "Detalles"
+
+#: polychromatic/controller/analog_diagnostics.py:90
+msgid "Status"
+msgstr "Estado"
+
+#: polychromatic/controller/analog_diagnostics.py:99
+msgid "Read-only local checks"
+msgstr "Comprobaciones locales de solo lectura"
+
+#: polychromatic/controller/analog_diagnostics.py:101
+msgid "Refresh"
+msgstr "Actualizar"
+
+#: polychromatic/controller/analog_diagnostics.py:116
+msgid "Checking local configuration…"
+msgstr "Comprobando la configuración local…"
+
+#: polychromatic/controller/analog_diagnostics.py:126
+msgid "Unknown"
+msgstr "Desconocido"
+
+#: polychromatic/controller/analog_diagnostics.py:135
+msgid "OK"
+msgstr "Correcto"
+
+#: polychromatic/controller/analog_diagnostics.py:141
+msgid "Depth interface"
+msgstr "Interfaz de profundidad"
+
+#: polychromatic/controller/analog_diagnostics.py:141
+msgid "HID read permission"
+msgstr "Permiso de lectura HID"
+
+#: polychromatic/controller/analog_diagnostics.py:142
+msgid "Virtual input"
+msgstr "Entrada virtual"
+
+#: polychromatic/controller/analog_diagnostics.py:142
+msgid "Write permission for /dev/uinput"
+msgstr "Permiso de escritura en /dev/uinput"
+
+#: polychromatic/controller/analog_diagnostics.py:144
+msgid "Hardware"
+msgstr "Teclado físico"
+
+#: polychromatic/controller/analog_diagnostics.py:144
+msgid "Driver"
+msgstr "Controlador"
+
+#: polychromatic/controller/analog_diagnostics.py:145
+msgid "Keyboard mode"
+msgstr "Modo del teclado"
+
+#: polychromatic/controller/analog_diagnostics.py:146
+msgid "Active user service"
+msgstr "Servicio de usuario activo"
+
+#: polychromatic/controller/analog_diagnostics.py:146
+msgid "Inactive"
+msgstr "Inactivo"
+
+#: polychromatic/controller/analog_diagnostics.py:153
+#, python-brace-format
+msgid "Loaded {0} · On disk {1}"
+msgstr "Cargado {0} · En disco {1}"
+
+#: polychromatic/controller/analog_diagnostics.py:155
+#: polychromatic/controller/analog_diagnostics.py:165
+msgid "Version mismatch"
+msgstr "Versiones distintas"
+
+#: polychromatic/controller/analog_diagnostics.py:160
+msgid "Not installed"
+msgstr "Sin instalar"
+
+#: polychromatic/controller/analog_diagnostics.py:165
+#: polychromatic/controller/analog_diagnostics.py:167
+msgid "Not held"
+msgstr "Sin bloquear"
+
+#: polychromatic/controller/analog_diagnostics.py:167
+msgid "Held"
+msgstr "Bloqueado"
+
+#: polychromatic/controller/analog_diagnostics.py:168
+msgid "All checks passed."
+msgstr "Todo funciona correctamente."
+
+#: polychromatic/controller/analog_diagnostics.py:168
+#, python-brace-format
+msgid "Checks to review: {0}"
+msgstr "Comprobaciones pendientes de revisar: {0}"
+
+#: polychromatic/controller/analog_monitor.py:21
+msgid ""
+"Fast pairs may be intentional. Dead zone counts samples inside the configured "
+"dead zone."
+msgstr ""
+"Los pares rápidos pueden ser intencionados. La zona muerta cuenta las "
+"muestras que caen dentro de ese intervalo."
+
+#: polychromatic/controller/analog_monitor.py:23
+msgid "Reset range"
+msgstr "Reiniciar rango"
+
+#: polychromatic/controller/analog_monitor.py:24
+msgid "Clear observed minima and maxima only. Keyboard settings stay unchanged."
+msgstr ""
+"Borra los mínimos y máximos observados. Se conservan los ajustes del teclado."
+
+#: polychromatic/controller/analog_monitor.py:60
+msgid "Last session"
+msgstr "Última sesión"
+
+#: polychromatic/controller/analog_monitor.py:62
+msgid "Live depth (0–255) and observed range for the first six keys."
+msgstr ""
+"Profundidad actual (0–255) y rango observado en las seis primeras teclas."
+
+#: polychromatic/controller/analog_monitor.py:73
+#, python-brace-format
+msgid "Presses {0}  ·  Pairs under 40 ms {1}"
+msgstr "Pulsaciones {0}  ·  Pares en menos de 40 ms {1}"
+
+#: polychromatic/controller/analog_monitor.py:75
+#, python-brace-format
+msgid "Peak {0}  ·  Dead zone {1} of {2} reports"
+msgstr "Máximo {0}  ·  Zona muerta {1} de {2} muestras"
+
+#: polychromatic/controller/analog_monitor.py:78
+#, python-brace-format
+msgid "Processing {0:.1f} µs mean, {1:.1f} µs max"
+msgstr "Procesamiento {0:.1f} µs de media, {1:.1f} µs máx."
+
+#: polychromatic/controller/analog_rules.py:16
+#, python-brace-format
+msgid "{0}  ·  {1}  ·  {2} s"
+msgstr "{0} · {1} · {2} s"
+
+#: polychromatic/controller/analog_rules.py:25
+msgid "Review application rules"
+msgstr "Revisar reglas por aplicación"
+
+#: polychromatic/controller/analog_rules.py:28
+msgid ""
+"Checked rules enable automatic activation. Existing rules are unchecked by "
+"default. Imported statistics stay off."
+msgstr ""
+"Las reglas marcadas permiten el inicio automático. Las reglas existentes "
+"aparecen desmarcadas. Las estadísticas importadas quedan desactivadas."
+
+#: polychromatic/controller/analog_rules.py:34
+msgid "Replace"
+msgstr "Sustituir"
+
+#: polychromatic/controller/analog_rules.py:34
+msgid "Add"
+msgstr "Añadir"
+
+#: polychromatic/controller/analog_rules.py:41
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: polychromatic/controller/analog_rules.py:44
+msgid "Import and enable"
+msgstr "Importar y activar"
+
+#: polychromatic/controller/analog_rules.py:74
+msgid ""
+"When a matching application runs, OpenRazer can start a session "
+"automatically. Use the exact executable name, including .exe for Proton. If "
+"several match, the first name alphabetically wins."
+msgstr ""
+"OpenRazer puede iniciar una sesión al detectar una aplicación. Usa el nombre "
+"exacto del ejecutable, incluido .exe para Proton. Si coinciden varios, se usa "
+"el primero por orden alfabético."
+
+#: polychromatic/controller/analog_rules.py:84
+msgid "Saved rules"
+msgstr "Reglas guardadas"
+
+#: polychromatic/controller/analog_rules.py:85
+msgid "Executable"
+msgstr "Ejecutable"
+
+#: polychromatic/controller/analog_rules.py:96
+#: polychromatic/controller/analog_rules.py:176
+msgid "Import rules…"
+msgstr "Importar reglas…"
+
+#: polychromatic/controller/analog_rules.py:97
+#: polychromatic/controller/analog_rules.py:162
+msgid "Export rule…"
+msgstr "Exportar regla…"
+
+#: polychromatic/controller/analog_rules.py:98
+#: polychromatic/controller/analog_rules.py:162
+msgid "Export all…"
+msgstr "Exportar todas…"
+
+#: polychromatic/controller/analog_rules.py:108
+msgid ""
+"Choose your controls in Analog modes first. Saving a rule enables automatic "
+"activation, even after closing this window."
+msgstr ""
+"Elige los controles en Modos analógicos. Al guardar la regla se habilita el "
+"inicio automático, incluso con esta ventana cerrada."
+
+#: polychromatic/controller/analog_rules.py:112
+msgid "Remove rule"
+msgstr "Eliminar regla"
+
+#: polychromatic/controller/analog_rules.py:113
+msgid "Edit in Analog modes"
+msgstr "Editar en Modos analógicos"
+
+#: polychromatic/controller/analog_rules.py:114
+msgid "Save current mode"
+msgstr "Guardar modo actual"
+
+#: polychromatic/controller/analog_rules.py:140
+msgid "New rule"
+msgstr "Nueva regla"
+
+#: polychromatic/controller/analog_rules.py:163
+#: polychromatic/controller/analog_rules.py:176
+msgid "JSON files (*.json)"
+msgstr "Archivos JSON (*.json)"
+
+#: polychromatic/controller/analog_rules.py:170
+#, python-brace-format
+msgid "Rules exported: {0}"
+msgstr "Reglas exportadas: {0}"
+
+#: polychromatic/controller/analog_rules.py:193
+msgid "Rules changed elsewhere. Review the file again."
+msgstr "Las reglas han cambiado. Vuelve a revisar el archivo."
+
+#: polychromatic/controller/analog_rules.py:197
+#, python-brace-format
+msgid "Rules imported: {0}"
+msgstr "Reglas importadas: {0}"
+
+#: polychromatic/controller/analog_rules.py:199
+msgid "Invalid or unsupported rule file."
+msgstr "Archivo de reglas no válido o incompatible."
+
+#: polychromatic/controller/analog_rules.py:212
+msgid "Enter an executable name without a path or wildcard."
+msgstr "Escribe el nombre del ejecutable sin ruta ni comodines."
+
+#: polychromatic/controller/analog_rules.py:216
+msgid "This rule changed elsewhere. Review it and try again."
+msgstr ""
+"La regla se ha modificado desde otra ventana. Revísala y vuelve a intentarlo."
+
+#: polychromatic/controller/analog_rules.py:218
+msgid "Select the existing rule before updating it."
+msgstr "Selecciona la regla existente antes de actualizarla."
+
+#: polychromatic/controller/analog_rules.py:226
+msgid "Rule removed"
+msgstr "Regla eliminada"
+
+#: polychromatic/controller/analog_rules.py:226
+msgid "Rule saved"
+msgstr "Regla guardada"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Check the HID and uinput permissions"
+msgstr "Comprueba los permisos de HID y uinput"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Another reader is using the keyboard"
+msgstr "Otro proceso está leyendo el teclado"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Keyboard or uinput unavailable"
+msgstr "El teclado o uinput no están disponibles"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Invalid analog configuration"
+msgstr "Configuración analógica no válida"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Missing analog runtime dependencies"
+msgstr "Faltan componentes para usar el modo analógico"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Analog session failed. Reconnect USB if typing stops."
+msgstr ""
+"Error en la sesión analógica. Si no puedes escribir, vuelve a conectar el USB."
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Could not restore keyboard thresholds"
+msgstr "No se han podido restaurar los umbrales del teclado"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Keyboard busy or suspended"
+msgstr "Teclado ocupado o suspendido"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Return to hardware mode first"
+msgstr "Vuelve primero al modo de hardware"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Analog worker stopped unexpectedly"
+msgstr "El proceso de entrada analógica se ha detenido de forma inesperada"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Invalid worker response"
+msgstr "Respuesta no válida del proceso de entrada"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Could not check the keyboard or start the application profile"
+msgstr ""
+"No se ha podido comprobar el teclado o iniciar el perfil de la aplicación"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Invalid key or threshold pair"
+msgstr "Tecla o par de umbrales no válido"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Invalid threshold depth"
+msgstr "Profundidad de umbral no válida"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "A supported keyboard with a serial is required"
+msgstr "Se necesita un teclado compatible con número de serie"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Invalid keyboard threshold profile"
+msgstr "Perfil de umbrales del teclado no válido"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Return to hardware mode before applying thresholds"
+msgstr "Vuelve al modo de hardware antes de aplicar los umbrales"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Analog session already running"
+msgstr "Ya hay una sesión analógica en curso"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Legacy analog session failed"
+msgstr "Error en la sesión analógica del modo antiguo"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Release must be shallower than actuation"
+msgstr "El umbral de liberación debe ser inferior al de activación"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Could not stop analog worker cleanly"
+msgstr "No se ha podido detener correctamente el proceso de entrada analógica"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Analog worker stopped responding"
+msgstr "El proceso de entrada analógica ha dejado de responder"
+
+#. Runtime message from OpenRazer or its legacy adapter.
+msgid "Analog worker timed out"
+msgstr "Se ha agotado el tiempo del proceso de entrada analógica"
+
+#: polychromatic/analog_updates.py
+msgid "Upstream changes for {0}"
+msgstr "Cambios en el proyecto oficial de {0}"
+
+#: polychromatic/analog_updates.py
+msgid "Review changes before updating. Nothing was installed."
+msgstr "Revisa los cambios antes de actualizar. No se ha instalado nada."

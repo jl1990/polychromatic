@@ -14,3 +14,6 @@ usr/share/man/man1/polychromatic-helper.1
 usr/share/man/*/man1/polychromatic-helper.1
 
 etc/xdg/autostart/polychromatic-autostart.desktop etc/xdg/autostart/
+
+scripts/check-analog-upstream.sh usr/lib/polychromatic/
+scripts/systemd/polychromatic-analog-upstream.* usr/lib/systemd/user/

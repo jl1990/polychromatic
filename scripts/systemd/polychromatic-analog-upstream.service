@@ -1,0 +1,10 @@
+[Unit]
+Description=Compare public upstream revisions for the analog keyboard forks
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -m polychromatic.analog_updates
+TimeoutStartSec=100
+NoNewPrivileges=yes
+UMask=0077
+Environment=PATH=/usr/bin:/bin

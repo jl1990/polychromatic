@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly check for upstream changes to OpenRazer and Polychromatic
+
+[Timer]
+OnCalendar=Mon *-*-* 11:00:00
+RandomizedDelaySec=15min
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

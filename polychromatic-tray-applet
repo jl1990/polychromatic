@@ -33,12 +33,13 @@ import setproctitle
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-from gi.repository import Gtk
+from gi.repository import GLib, Gtk
 
 import polychromatic.bulkapply as bulkapply
 import polychromatic.effects as effects
 import polychromatic.preferences as pref
 import polychromatic.procpid as procpid
+from polychromatic.analog_tray import AnalogTray
 from polychromatic.backends._backend import Backend
 from polychromatic.base import PolychromaticBase as PolychromaticBase
 
@@ -130,6 +131,13 @@ class Indicator(PolychromaticBase):
             self.indicator.set_visible(True)
 
         self.dbg.stdout("Initialised " + self.names[self.mode], self.dbg.success, 1)
+
+    def set_analog_label(self, label):
+        """Show active mode alongside the applet icon or in its legacy tooltip."""
+        if self.mode == pref.TRAY_GTK_STATUS:
+            self.indicator.set_tooltip_text("Polychromatic · " + label if label else "Polychromatic")
+        else:
+            self.indicator.set_label(label, "")
 
     def create_menu(self):
         """
@@ -323,6 +331,25 @@ class PolychromaticTrayApplet(PolychromaticBase):
 
         self.dbg.stdout(message, self.dbg.error)
 
+    def setup_analog(self, menu, devices):
+        if not self.middleman.is_backend_running("openrazer"):
+            return
+        tray = AnalogTray(indicator, menu, self._, GLib)
+        try:
+            import dbus
+            from dbus.mainloop.glib import DBusGMainLoop
+            from openrazer.client import DeviceManager
+
+            # Leave the backend's shared connection and global event loop intact.
+            bus = dbus.SessionBus(private=True, mainloop=DBusGMainLoop())
+            tray.watch(bus, lambda: DeviceManager().devices)
+            tray.bind(getattr(device, "_rdevice", None) for device in devices)
+        except Exception as exc:
+            self.dbg.stdout("Analog tray unavailable: " + str(exc), self.dbg.warning)
+            tray.close()
+            return
+        self.analog_tray = tray
+
     def build_indicator(self):
         """
         Populates the menu for the tray applet.
@@ -337,6 +364,8 @@ class PolychromaticTrayApplet(PolychromaticBase):
         if len(devices) == 0:
             self.dbg.stdout("No devices found.", self.dbg.error, 1)
             indicator.create_menu_item(menu, self._("No devices found"), False, icon_path=self._get_icon("general", "unknown"))
+
+        self.setup_analog(menu, devices)
 
         # Order devices A-Z for consistency
         sorted_devices = sorted(devices, key=lambda device: device.name)
@@ -866,4 +895,8 @@ if __name__ == "__main__":
     app = PolychromaticTrayApplet()
     app.start()
 
-    Gtk.main()
+    try:
+        Gtk.main()
+    finally:
+        if hasattr(app, "analog_tray"):
+            app.analog_tray.close()

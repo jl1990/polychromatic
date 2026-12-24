@@ -5,3 +5,7 @@
 
 override_dh_prep:
 	find . -name "__pycache__" -delete
+
+# Network checks require an explicit per-user opt-in.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable

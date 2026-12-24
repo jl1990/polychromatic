@@ -1,13 +1,19 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Per-device working thresholds and optional login settings for OpenRazer."""
+"""Adapter for the original OpenRazer analog preview, before daemon supervision.
+
+Only callers using the legacy daemon need the on-disk settings and CLI fallback.
+New OpenRazer clients own the settings, lifecycle, diagnostics and hardware access.
+"""
 
 import hashlib
 import json
 import math
-import os
-import tempfile
+import subprocess
+import uuid
 from contextlib import ExitStack
 from pathlib import Path
+
+from .analog_files import write_json
 
 
 def _validate(key, pair):
@@ -48,15 +54,7 @@ class Thresholds:
     def _save(self, saved, original):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         data = {"version": 1, "saved": saved, "original": {k: original[k] for k in saved}}
-        with tempfile.NamedTemporaryFile(mode="w", dir=self.path.parent, delete=False, encoding="utf-8") as tmp:
-            try:
-                json.dump(data, tmp, sort_keys=True, indent=2)
-                tmp.flush()
-                os.fsync(tmp.fileno())
-                os.replace(tmp.name, self.path)
-            finally:
-                if os.path.exists(tmp.name):
-                    os.unlink(tmp.name)
+        write_json(self.path, data)
 
     def read(self, key):
         return self.device.get_key_thresholds(key)
@@ -122,6 +120,58 @@ class Thresholds:
         return self._update(self._session)
 
 
+class LegacyAnalog(Thresholds):
+    """Adapt v1 command-line sessions without opening any input device in Qt."""
+    _process = None
+    _token = ''
+
+    def info(self):
+        from openrazer.client.constants import HUNTSMAN_KEY_IDS
+        return dict(remembered=list(self._saved), restorable=list(self._original),
+                    keys=list(HUNTSMAN_KEY_IDS), positions=HUNTSMAN_KEY_IDS)
+
+    def start(self, options):
+        if self.status()['active']:
+            raise RuntimeError("Analog session already running")
+        command = ['openrazer-analog', options['mode'], '--seconds', str(options['seconds'])]
+        if options['mode'] == 'rapid':
+            command.extend(['--rapid-keys', ','.join(options['rapid_keys'])])
+            for arg in ('delta', 'press', 'release'):
+                command.extend(['--' + arg, str(options[arg])])
+        else:
+            command.extend(['--controls', ','.join(options['controls']), '--deadzone', str(options['deadzone'])])
+        self._options = options
+        self._token = uuid.uuid4().hex
+        self._process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return self._token
+
+    def stop(self, session):
+        if not self._process or self._token != session:
+            return False
+        self._process.terminate()
+        self._process.wait(timeout=3)
+        self._process = None
+        self.reapply_session()
+        return True
+
+    def status(self):
+        if self._process:
+            code = self._process.poll()
+            if code is None:
+                return dict(active=True, session=self._token, options=self._options, mode=self._options['mode'])
+            self._process = None
+            self.reapply_session()
+            if code:
+                raise RuntimeError("Legacy analog session failed")
+        return dict(active=False)
+
+
+def profile_for(device, config_dir):
+    if device.has('analog_service'):
+        return device.analog
+    return LegacyAnalog(device, config_dir)
+
+
 def resume_thresholds(backends, config_dir, warn):
     """Apply opted-in settings without interrupting normal Polychromatic startup."""
     for backend in backends:
@@ -129,7 +179,7 @@ def resume_thresholds(backends, config_dir, warn):
             continue
         for device in backend.devman.devices:
             try:
-                if device.has("key_thresholds"):
+                if device.has("key_thresholds") and not device.has("analog_service"):
                     Thresholds(device, config_dir).reapply()
             except Exception as exc:
                 warn("Couldn't restore keyboard thresholds ({0})".format(type(exc).__name__))

@@ -10,6 +10,7 @@
 #   xgettext            gettext
 #   msgcat              gettext
 #   msgmerge            gettext
+#   msggrep             gettext
 #
 # The AppStream metainfo strings are extracted using the ITS rules shipped by
 # the 'appstream' package, which is already needed to validate that file.
@@ -32,6 +33,7 @@ check_for_tool "intltool-extract"
 check_for_tool "xgettext"
 check_for_tool "msgcat"
 check_for_tool "msgmerge"
+check_for_tool "msggrep"
 
 if [[ "${missing_tool}" == true ]]; then
     echo -e "\nSome tools are missing. Please install them and run this script again.\n"
@@ -91,11 +93,17 @@ echo -e "\nGenerating locales from AppStream metainfo...\n"
 cd "${repo_root}/sources/" || exit 1
 xgettext app.polychromatic.controller.metainfo.xml.in -o "${temp_dir}/metainfo.pot"
 
+# Worker and daemon errors arrive over D-Bus. They are not literals in the
+# controller, so retain their marked entries when regenerating the template.
+msggrep -X -F -e 'Runtime message from OpenRazer' "${repo_root}/locale/polychromatic.pot" \
+    -o "${temp_dir}/runtime-errors.pot" || exit 1
+
 # Concatenate pots into one POT file
 cd "${temp_dir}" || exit 1
 msgcat --use-first *.pot > "${repo_root}/locale/polychromatic.pot"
 
 # Append a string so the source language is set correctly
+sed -i 's/charset=CHARSET/charset=UTF-8/' "${repo_root}/locale/polychromatic.pot"
 sed -i '15 i "X-Source-Language: en_GB\\n"' "${repo_root}/locale/polychromatic.pot"
 
 # Update existing translations

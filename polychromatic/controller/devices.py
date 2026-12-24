@@ -413,10 +413,10 @@ class DevicesTab(shared.TabData):
         self.set_cursor_normal()
 
     def _open_analog(self, device):
-        from ..analog_profiles import Thresholds
+        from ..analog_profiles import profile_for
         from .analog import AnalogDialog, set_contrast
         try:
-            profile = Thresholds(device._rdevice, self.paths.config)
+            profile = profile_for(device._rdevice, self.paths.config)
             dialog = AnalogDialog(profile, self.paths.config, self._, self.main_window)
             shared.load_qt_theme(self.appdata, dialog)
             set_contrast(dialog, dialog.palette().window().color().lightness() < 128)
