@@ -8,7 +8,8 @@ if [[ -d venv ]]; then
     source venv/bin/activate
 fi
 
-pylint --errors-only \
+# Resolve backends/openrazer.py inside Polychromatic, not as the OpenRazer client.
+pylint --source-roots=. --errors-only \
     --disable="relative-beyond-top-level" \
     --disable="no-name-in-module" \
     --disable="possibly-used-before-assignment" \
