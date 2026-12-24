@@ -129,6 +129,10 @@ class PolychromaticHelper(PolychromaticBase):
         if len(self.middleman.backends) == 0:
             self.dbg.stdout("Timed out waiting for backends to load, or they are unavailable.", self.dbg.error)
 
+        from polychromatic.analog_profiles import resume_thresholds
+        resume_thresholds(self.middleman.backends, self.paths.config,
+                          lambda message: self.dbg.stdout(message, self.dbg.warning))
+
         # Determine what to do for devices upon login.
         state_files = glob.glob(os.path.join(self.paths.states, "*.json"))
 

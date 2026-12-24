@@ -16,3 +16,19 @@ locale/*/LC_MESSAGES/
 # Development
 savedatadev/
 /venv/
+
+# Private agent workspaces and local overrides
+.claude/
+.codex/
+.cursor/
+.gemini/
+.windsurf/
+.continue/
+.aider*
+.agents/
+.agent/
+.opencode/
+*.local.*
+*.local
+.env
+.env.*

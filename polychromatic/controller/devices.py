@@ -326,6 +326,12 @@ class DevicesTab(shared.TabData):
         self.summary_widget = self._get_device_summary_widget(device)
         layout.addWidget(self.summary_widget)
 
+        from .analog import supported
+        if supported(device):
+            button = QPushButton(self._("Actuation and analog modes"))
+            button.clicked.connect(lambda: self._open_analog(device))
+            layout.addWidget(self.widgets.create_row_widget(self._("Keyboard"), [button]))
+
         for zone in device.zones:
             widgets = []
             first_zone = True if device.zones[0] == zone else False
@@ -405,6 +411,19 @@ class DevicesTab(shared.TabData):
 
         layout.addStretch()
         self.set_cursor_normal()
+
+    def _open_analog(self, device):
+        from ..analog_profiles import Thresholds
+        from .analog import AnalogDialog, set_contrast
+        try:
+            profile = Thresholds(device._rdevice, self.paths.config)
+            dialog = AnalogDialog(profile, self.paths.config, self._, self.main_window)
+            shared.load_qt_theme(self.appdata, dialog)
+            set_contrast(dialog, dialog.palette().window().color().lightness() < 128)
+            dialog.exec()
+            dialog.deleteLater()
+        except Exception as exc:
+            self._catch_command_error(device, exc)
 
     def reload_device(self):
         """
