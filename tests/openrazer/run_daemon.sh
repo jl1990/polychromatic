@@ -6,11 +6,14 @@ src=$(realpath "${1:-${OPENRAZER_SRC:?Specify an OpenRazer checkout}}")
 cd "$(dirname "$0")/../.."
 test -f "$src/scripts/create_fake_device.py"
 export PYTHONPATH="$PWD:$src/pylib:$src/daemon"
+umask 077
 work=$(mktemp -d)
 trap 'chmod -R u+w "$work"; rm -rf -- "$work"' EXIT
 export HOME="$work" XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
 export XDG_DATA_HOME="$work/data" XDG_RUNTIME_DIR="$work/run" XDG_STATE_HOME="$work/state"
 mkdir "$work"/{devices,logs,run,config,cache,data,state}
+mkdir "$XDG_CONFIG_HOME/openrazer"
+cp "$src/daemon/resources/razer.conf" "$XDG_CONFIG_HOME/openrazer/razer.conf"
 
 dbus-run-session -- bash -eu -s -- "$src" "$work" <<'SESSION'
 src=$1
@@ -28,8 +31,8 @@ python3 "$src/daemon/run_openrazer_daemon.py" -F --run-dir "$work/run" --log-dir
 daemon=$!
 for i in {1..200}; do
     kill -0 "$daemon"
-    if dbus-send --session --print-reply --dest=org.razer /org/razer org.freedesktop.DBus.Peer.Ping >/dev/null 2>&1; then
-        python3 tests/openrazer/openrazer_test.py
+    if dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.NameHasOwner string:org.razer | grep -q "boolean true"; then
+        OPENRAZER_TEST_DEVICES="$work/devices" python3 tests/openrazer/openrazer_test.py
         exit
     fi
     sleep .1

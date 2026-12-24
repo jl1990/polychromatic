@@ -28,7 +28,7 @@ jobs:
             python3-colorama python3-setproctitle python3-requests dbus-daemon \
             python3-gi gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1 \
             pyqt6-dev-tools python3-pyqt6.qtsvg python3-pyqt6.qtwebengine \
-            pylint scdoc po4a appstream desktop-file-utils
+            python3-venv scdoc po4a appstream desktop-file-utils
 
       - name: Validate Python, resources, manuals and translations
         env:
@@ -37,6 +37,10 @@ jobs:
           git clone --depth 1 --branch master "https://github.com/$OWNER/openrazer.git" "$RUNNER_TEMP/fork"
           export PATH="/usr/bin:$PATH"
           export PYTHONPATH="$RUNNER_TEMP/fork/pylib:$RUNNER_TEMP/fork/daemon"
+          python3 -m venv --system-site-packages "$RUNNER_TEMP/lint"
+          source "$RUNNER_TEMP/lint/bin/activate"
+          python -m pip install -c requirements.txt pylint
+          python -c "import openrazer.client.devices.keyboard"
           scripts/ci-quality.sh
 
       - name: Run offline UI and profile tests with a simulated OpenRazer API

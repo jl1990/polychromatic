@@ -4,7 +4,9 @@
 #
 # The tests target the latest version of OpenRazer from the 'master' branch.
 #
+import glob
 import os
+from unittest.mock import patch
 import random
 import unittest
 
@@ -24,6 +26,16 @@ class OpenRazerMiddlemanTest(unittest.TestCase):
     """
     @classmethod
     def setUpClass(self):
+        # BW2013 uses direct file access. Keep reads and writes inside this fleet,
+        # even when another emulator or a physical keyboard is present.
+        root = os.environ.get("OPENRAZER_TEST_DEVICES")
+        if root:
+            def simulated_files(pattern, **kwargs):
+                return glob.glob(os.path.join(root, *pattern.split("/")[-2:]))
+
+            files = patch("polychromatic.backends.openrazer.glob")
+            files.start().glob.side_effect = simulated_files
+            self.addClassCleanup(files.stop)
         self.base = base.PolychromaticBase()
         self.base.init_base("", [])
         self.openrazer = OpenRazerBackend(self.base)
