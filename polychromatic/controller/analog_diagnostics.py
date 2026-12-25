@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Local, read-only analog checks. Never open the input stream or change modes."""
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
-from threading import Event
 
-from PyQt6.QtCore import QObject, QRunnable, Qt, QThreadPool, pyqtSignal, pyqtSlot
+from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import (QHBoxLayout, QHeaderView, QLabel, QPushButton, QTreeWidget,
                              QTreeWidgetItem, QVBoxLayout, QWidget)
 
@@ -67,32 +67,20 @@ def collect():
     return data
 
 
-class _Result(QObject):
-    ready = pyqtSignal(dict)
-
-
-class _Check(QRunnable):
-    def __init__(self):
-        super().__init__()
-        self.result = _Result()
-        self.cancelled = Event()
-
-    def run(self):
-        if self.cancelled.is_set():
-            return
-        data = collect()
-        # The panel may have closed while a local command was running.
-        if not self.cancelled.is_set():
-            self.result.ready.emit(data)
+# Workers never own Qt objects or emit signals during QApplication teardown.
+_checks = ThreadPoolExecutor(max_workers=1)
 
 
 class AnalogDiagnostics(QWidget):
-    """Refresh on demand. Qt disconnects the result slot if the dialog is destroyed."""
+    """Only the GUI thread reads completed results, while the panel is open."""
 
     def __init__(self, translate):
         super().__init__()
         self._ = _ = translate
         self._job = None
+        self._timer = QTimer(self)
+        self._timer.setInterval(50)
+        self._timer.timeout.connect(self._complete)
         panel = QVBoxLayout(self)
         self.results = QTreeWidget()
         self.results.setHeaderLabels([_('Check'), _('Details'), _('Status')])
@@ -117,29 +105,35 @@ class AnalogDiagnostics(QWidget):
         if not self.results.topLevelItemCount():
             self.start()
 
+    def _detach(self):
+        self._timer.stop()
+        self.destroyed.disconnect(self._cancel_connection)
+        job, self._job = self._job, None
+        self.refresh.setEnabled(True)
+        return job
+
     def hideEvent(self, event):
         if self._job is not None:
-            self._job.cancelled.set()
-            self._job = None
-            self.refresh.setEnabled(True)
+            # Running checks may finish, but their results are no longer observed.
+            self._detach().cancel()
         super().hideEvent(event)
 
     def start(self):
-        if not self.refresh.isEnabled():
+        if self._job is not None:
             return
         self.refresh.setEnabled(False)
         self.summary.setText(self._('Checking local configuration…'))
-        self._job = _Check()
-        self.destroyed.connect(self._job.cancelled.set)
-        self._job.result.ready.connect(self._complete)
-        QThreadPool.globalInstance().start(self._job)
+        self._job = _checks.submit(collect)
+        self._cancel_connection = self.destroyed.connect(self._job.cancel)
+        self._timer.start()
 
-    @pyqtSlot(dict)
-    def _complete(self, data):
-        # Drop a queued delivery if a newer refresh has already started.
-        if self._job is not None and self.sender() is self._job.result:
-            self._job = None
-            self.display(data)
+    def _complete(self):
+        if self._job is not None and self._job.done():
+            job = self._detach()
+            if job.exception() is None:
+                self.display(job.result())
+            else:
+                self.summary.setText(self._('Unknown'))
 
     def display(self, data):
         _ = self._

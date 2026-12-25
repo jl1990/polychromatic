@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Read-only local checks, including unsupported/partial installations."""
+from concurrent.futures import Future
 import os
 import subprocess
 from unittest.mock import patch
@@ -59,8 +60,7 @@ def test_missing_utilities_and_timeout_are_unknown(error):
 
 def test_widget_lazy_refresh_and_recovery(app):
     panel = diag.AnalogDiagnostics(lambda text: text)
-    with patch.object(diag.QThreadPool, 'globalInstance') as pool:
-        start = pool.return_value.start
+    with patch.object(diag._checks, 'submit', side_effect=lambda fn: Future()) as start:
         start.assert_not_called()
         panel.show()
         assert start.call_count == 1
@@ -70,18 +70,16 @@ def test_widget_lazy_refresh_and_recovery(app):
         data['packages']['polychromatic'] = ('0.9', False)
         data['loaded'] = '3.8'
         data['hardware'] = False
-        with patch.object(diag, 'collect', return_value=data):
-            start.call_args.args[0].run()
-        app.processEvents()
+        panel._job.set_result(data)
+        panel._timer.timeout.emit()
         assert panel.refresh.isEnabled()
         assert panel.results.topLevelItemCount() >= len(diag.PACKAGES)
         assert panel.results.findItems('Not held', diag.Qt.MatchFlag.MatchContains, 2)
         assert '2' in panel.summary.text()
         panel.refresh.click()
         assert start.call_count == 2
-        with patch.object(diag, 'collect', return_value=sample()):
-            start.call_args.args[0].run()
-        app.processEvents()
+        panel._job.set_result(sample())
+        panel._timer.timeout.emit()
         assert panel.summary.text() == 'All checks passed.'
         assert panel.minimumSizeHint().width() <= 798
         assert panel.minimumSizeHint().height() <= 440
@@ -117,37 +115,58 @@ def test_loaded_and_installed_module_may_both_be_stale(app):
 
 def test_closing_during_check_discards_result_and_allows_retry(app):
     panel = diag.AnalogDiagnostics(lambda text: text)
-    with patch.object(diag.QThreadPool, 'globalInstance') as pool:
-        start = pool.return_value.start
+    with patch.object(diag._checks, 'submit', side_effect=lambda fn: Future()) as start:
         panel.show()
-        job = start.call_args.args[0]
-        delivered = []
-        job.result.ready.connect(delivered.append)
-
-        def finish_after_close():
-            panel.close()
-            return sample()
-
-        with patch.object(diag, 'collect', side_effect=finish_after_close):
-            job.run()
-        app.processEvents()
-        assert not delivered and not panel.results.topLevelItemCount()
+        job = panel._job
+        assert job.set_running_or_notify_cancel()
+        panel.close()
+        assert not panel._timer.isActive()
         panel.show()
         assert start.call_count == 2
+        retry = panel._job
+        job.set_result(sample())
+        panel._timer.timeout.emit()
+        assert not panel.results.topLevelItemCount()
+        assert panel._job is retry
         panel.close()
-        with patch.object(diag, 'collect', return_value=sample()) as collect:
-            start.call_args.args[0].run()
-            collect.assert_not_called()
+        assert retry.cancelled()
 
 
 def test_destroyed_panel_cancels_queued_worker(app):
-    panel = diag.AnalogDiagnostics(lambda text: text)
-    with patch.object(diag.QThreadPool, 'globalInstance') as pool:
+    from PyQt6.QtCore import QCoreApplication, QEvent
+    panel = diag.AnalogDiagnostics(str)
+    with patch.object(diag._checks, 'submit', return_value=Future()):
         panel.start()
-        job = pool.return_value.start.call_args.args[0]
+        job = panel._job
         panel.deleteLater()
-        from PyQt6.QtCore import QCoreApplication, QEvent
         QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
-        with patch.object(diag, 'collect', return_value=sample()) as collect:
-            job.run()
-            collect.assert_not_called()
+        assert job.cancelled()
+
+
+def test_close_with_running_check_leaves_qt_free_to_shut_down(app):
+    from threading import Event
+    from PyQt6.QtCore import QThreadPool
+
+    started, release, finished = Event(), Event(), Event()
+
+    def slow_check():
+        started.set()
+        release.wait(5)
+        finished.set()
+        return sample()
+
+    panel = diag.AnalogDiagnostics(str)
+    pool = QThreadPool.globalInstance()
+    baseline = pool.activeThreadCount()
+    with patch.object(diag, 'collect', slow_check):
+        try:
+            panel.show()
+            assert started.wait(2)
+            panel.close()
+            # QApplication destruction waits for every global Qt pool worker.
+            assert pool.activeThreadCount() == baseline
+        finally:
+            release.set()
+            assert finished.wait(2)
+    app.processEvents()
+    assert not panel.results.topLevelItemCount()
